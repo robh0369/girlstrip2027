@@ -1,0 +1,18 @@
+using System; using System.IO; using System.Net; using System.Net.WebSockets; using System.Text; using System.Threading; using System.Diagnostics; using System.Text.RegularExpressions; using System.Globalization;
+public static class Render { static ClientWebSocket ws; static int id=0;
+ static string Call(string m,string p){int me=++id;byte[] b=Encoding.UTF8.GetBytes("{\"id\":"+me+",\"method\":\""+m+"\",\"params\":"+p+"}");ws.SendAsync(new ArraySegment<byte>(b),WebSocketMessageType.Text,true,CancellationToken.None).Wait();
+  while(true){MemoryStream ms=new MemoryStream();byte[] buf=new byte[1<<18];WebSocketReceiveResult r;do{r=ws.ReceiveAsync(new ArraySegment<byte>(buf),CancellationToken.None).Result;ms.Write(buf,0,r.Count);}while(!r.EndOfMessage);string s=Encoding.UTF8.GetString(ms.ToArray());if(s.StartsWith("{\"id\":"+me+","))return s;}}
+ static string Eval(string js){return Call("Runtime.evaluate","{\"awaitPromise\":true,\"returnByValue\":true,\"expression\":\""+js+"\"}");}
+ public static void Run(string url,string outp,string times,int port,string ffmpeg,int w,int h){ // times: "a:b:fps" => mp4 ; "1,2,3" => jpgs
+  string prof=Path.Combine(Path.GetTempPath(),"cdp"+port+"_"+Guid.NewGuid().ToString("N").Substring(0,6));
+  Process c=Process.Start(new ProcessStartInfo(@"C:\Program Files\Google\Chrome\Application\chrome.exe","--headless=new --hide-scrollbars --mute-audio --allow-file-access-from-files --force-device-scale-factor=1 --remote-debugging-port="+port+" --user-data-dir=\""+prof+"\" --window-size="+w+","+h+" about:blank"){UseShellExecute=false,RedirectStandardError=true,RedirectStandardOutput=true});c.BeginErrorReadLine();c.BeginOutputReadLine();
+  try{string j=null;for(int i=0;i<60&&j==null;i++){Thread.Sleep(250);try{j=new WebClient().DownloadString("http://127.0.0.1:"+port+"/json");if(!j.Contains("\"page\""))j=null;}catch{}}
+   string wsu=null;foreach(Match m in Regex.Matches(j,"\\{[^}]*\\}"))if(m.Value.Contains("\"type\": \"page\""))wsu=Regex.Match(m.Value,"ws://[^\"]+").Value;
+   ws=new ClientWebSocket();ws.Options.SetBuffer(65536,16384);ws.ConnectAsync(new Uri(wsu),CancellationToken.None).Wait();
+   Call("Emulation.setDeviceMetricsOverride","{\"width\":"+w+",\"height\":"+h+",\"deviceScaleFactor\":1,\"mobile\":false}");Call("Page.enable","{}");Call("Page.navigate","{\"url\":\""+url+"\"}");Thread.Sleep(2500);Console.WriteLine(Eval("window.ready"));
+   Func<double,byte[]> shot=delegate(double t){Eval("seek("+t.ToString("F4",CultureInfo.InvariantCulture)+")");string s=Call("Page.captureScreenshot","{\"format\":\"jpeg\",\"quality\":93}");int k=s.IndexOf("\"data\":\"")+8;return Convert.FromBase64String(s.Substring(k,s.IndexOf('"',k)-k));};
+   if(times.Contains(":")){string[] a=times.Split(':');int f0=int.Parse(a[0]),f1=int.Parse(a[1]);double fps=double.Parse(a[2]);
+    Process f=Process.Start(new ProcessStartInfo(ffmpeg,"-v error -y -f image2pipe -framerate "+a[2]+" -c:v mjpeg -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -preset fast -crf 19 -g 48 -colorspace bt709 -color_primaries bt709 -color_trc bt709 \""+outp+"\""){UseShellExecute=false,RedirectStandardInput=true});
+    Stopwatch sw=Stopwatch.StartNew();for(int i=f0;i<f1;i++){byte[] b=shot(i/fps);f.StandardInput.BaseStream.Write(b,0,b.Length);}f.StandardInput.Close();f.WaitForExit();Console.WriteLine("frames "+(f1-f0)+" in "+sw.Elapsed.TotalSeconds.ToString("F1")+"s exit "+f.ExitCode);
+   }else foreach(string t in times.Split(','))File.WriteAllBytes(Path.Combine(outp,"t"+t.PadLeft(5,'0')+".jpg"),shot(double.Parse(t,CultureInfo.InvariantCulture)));
+  }finally{try{c.Kill();}catch{}}}}
