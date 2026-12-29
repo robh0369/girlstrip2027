@@ -14,6 +14,7 @@
 .tag{position:absolute;opacity:0;width:350px;height:350px;display:grid;place-items:center;text-align:center;font:400 52px/1 var(--d);color:var(--plum)}
 .tag svg{position:absolute;inset:0}.tag b{position:relative;font-weight:400}
 .pill{position:absolute;opacity:0;font:700 56px/1 var(--b);background:var(--cream);color:var(--plum);padding:22px 36px;border-radius:99px}
+.pic{position:absolute;opacity:0;border-radius:50%;overflow:hidden;border:14px solid var(--cream)}.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .bub{position:absolute;opacity:0;font:600 60px/1.2 var(--b);padding:38px 50px;border-radius:56px;max-width:860px}
 .card{position:absolute;width:300px;height:510px;top:0}.card div{position:absolute;inset:0;border-radius:24px;border:7px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
 .k{background:repeating-conic-gradient(#4a1c55 0 10deg,#6a2a76 10deg 20deg)}.f{background:var(--cream);color:var(--plum);font:400 46px/1.05 var(--d);text-align:center}
@@ -25,69 +26,71 @@ const dk='linear-gradient(180deg,rgba(44,18,48,.12) 40%,rgba(44,18,48,.88) 88%)'
 // start, end, bg colour, panels [src, rect, radius, rotate, delay], overlay, marquee
 const W=[90,510,900,900];
 const S=[
-[0,1.08,'#F4583F',[['c:n1',W,450]],'',['Rebecca','#FF7A62']],
-[1.08,1.82,'#EC3C80',[['c:n2',W,450]],'',['Ashley','#FF62A0']],
-[1.82,2.5,'#FFB04A',[['c:n3',W,450]],'',['Rachel','#FFC67B']],
-[2.5,4,'#CFD2D6',[['17918300',F[0]]]],
-[4,4.5,'',[['c:wing',F[0]]]],
+[0,.88,'#F4583F',[['c:n1',W,450]],'',['Rebecca','#FF7A62']],
+[.88,1.58,'#EC3C80',[['c:n2',W,450]],'',['Ashley','#FF62A0']],
+[1.58,2.42,'#FFB04A',[['c:n3',W,450]],'',['Rachel','#FFC67B']],
+[2.42,3.8,'#CFD2D6',[['17918300',F[0]]]],
+[3.8,4.5,'',[['c:wing',F[0]]]],
 [4.5,6,'',[['27062463',F[0]]],mid],
-[6,7.5,'#FFF1E6',[['c:bt',T2[0]],['c:bb',T2[1]]]],
-[7.5,9.7,'',[['13642141',F[0]]],dk],
-[9.7,11.2,'',[['39215059',F[0]]],up],
-[11.2,12.35,'',[['15326835',F[0]]],up],
-[12.35,13.5,'',[['39345498',F[0]]],up],
+[6,8.35,'#FFF1E6',[['c:bt',T2[0]],['c:bb',T2[1]]]],
+[8.35,10.05,'',[['13642141',F[0]]],dk],
+[10.05,11.38,'',[['39215059',F[0]]],up],
+[11.38,12.38,'',[['15326835',F[0]]],up],
+[12.38,13.5,'',[['39345498',F[0]]],up],
 [13.5,14,'',[['40079581',F[0]]]],
-[14,15.5,'',[['c:wake',F[0]]],dk],
-[15.5,16.6,'',[['gables',F[0]]],'linear-gradient(180deg,rgba(22,6,34,.62),rgba(40,12,60,.35) 45%,rgba(22,6,34,.9))'],
-[16.6,19.1,'#160A1C',[['c:w1',T3[0]],['c:w2',T3[1],0,0,.65],['c:w3',T3[2],0,0,1.55]]],
-[19.1,20.4,'',[['cardbg',F[0]]],'linear-gradient(rgba(34,10,50,.45),rgba(34,10,50,.45))'],
-[20.4,23,'#0d0612',[['c:moon',F[0]]]],
-[23,24.5,'',[['34535647',F[0]]],dk],
-[24.5,25.6,'#EC3C80',[['8770070',[-30,560,1140,820],0,-3]],'',['shop shop','#FF62A0']],
-[25.6,28,'#EC3C80',[['c:s1',T3[0]],['c:s2',T3[1],0,0,.25],['5710224',T3[2],0,0,.5]]],
-[28,30,'',[['5710216',F[0]]],dk],
-[30,31,'#EC3C80',[['c:mk',T2[0]],['c:sh',T2[1],0,0,.25]]],
-[31,31.5,'',[['19900402',F[0]]],mid],[31.5,32,'',[['14756602',F[0]]],mid],[32,32.5,'',[['28944778',F[0]]],mid],[32.5,33,'',[['10570236',F[0]]],mid],[33,33.5,'',[['19900402',F[0],0,180]],mid],
-[33.5,35.8,'#160A1C',[['c:p1',T3[0]],['c:p2',T3[1],0,0,.25],['c:p3',T3[2],0,0,.5]]],
-[35.8,38,'',[['16374127',F[0]]],dk],
-[38,39.7,'',[['7802511',F[0]]],dk],
-[39.7,41.1,'#FFB04A',[['c:cat',[40,560,1000,1000],500]],'',['meow','#FFC67B']],
-[41.1,42.5,'',[['12421004',F[0]]],mid],
-[42.5,45,'#EC3C80',[['c:pack',T2[0]],['c:zip',T2[1],0,0,.25]]],
-[45,46.2,'#F4583F',[['1267699',[-30,560,1140,820],0,3]],'',['cheers cheers','#FF7A62']],
-[46.2,47.2,'',[['17424551',F[0]]],dk],
-[47.2,49.2,'',[['c:sil',F[0]]],dk],
-[49.2,99,'',[['27062463',F[0]]],mid]];
+[14,16.05,'',[['c:wake',F[0]]],dk],
+[16.05,17.12,'',[['gables',F[0]]],'linear-gradient(180deg,rgba(22,6,34,.62),rgba(40,12,60,.35) 45%,rgba(22,6,34,.9))'],
+[17.12,20,'#160A1C',[['c:w1',T3[0]],['c:w2',T3[1],0,0,.75],['c:w3',T3[2],0,0,1.8]]],
+[20,21.28,'',[['cardbg',F[0]]],'linear-gradient(rgba(34,10,50,.45),rgba(34,10,50,.45))'],
+[21.28,24,'#0d0612',[['c:moon',F[0]]]],
+[24,26.6,'',[['34535647',F[0]]],dk],
+[26.6,27.75,'#EC3C80',[['shopgirl',[-30,560,1140,820],0,-3]],'',['shop shop','#FF62A0']],
+[27.75,29.3,'#EC3C80',[['c:s1',T3[0]],['c:s2',T3[1],0,0,.2],['c:s3',T3[2],0,0,.4]]],
+[29.3,31.5,'',[['5710216',F[0]]],dk],
+[31.5,33.5,'#EC3C80',[['c:mk',T2[0]],['c:sh',T2[1],0,0,.25]]],
+[33.5,34,'',[['19900402',F[0]]],mid],[34,34.5,'',[['14756602',F[0]]],mid],[34.5,35,'',[['28944778',F[0]]],mid],[35,35.5,'',[['10570236',F[0]]],mid],[35.5,36.5,'',[['19900402',F[0],0,180]],mid],
+[36.5,38.25,'#160A1C',[['c:p1',T3[0]],['c:p2',T3[1],0,0,.2],['c:p3',T3[2],0,0,.4]]],
+[38.25,40,'',[['16374127',F[0]]],dk],
+[40,42.35,'',[['7802511',F[0]]],dk],
+[42.35,43.65,'#FFB04A',[['c:cat',[40,560,1000,1000],500]],'',['meow','#FFC67B']],
+[43.65,45.1,'',[['12421004',F[0]]],mid],
+[45.1,47.5,'#EC3C80',[['c:pack',T2[0]],['c:zip',T2[1],0,0,.25]]],
+[47.5,48.95,'#F4583F',[['c:trio',[-30,560,1140,820],0,3]],'',['cheers cheers','#FF7A62']],
+[48.95,49.9,'',[['17424551',F[0]]],dk],
+[49.9,51.8,'',[['c:sil',F[0]]],dk],
+[51.8,99,'',[['27062463',F[0]]],mid]];
 const burst=c=>`<svg viewBox="-50 -50 100 100"><path fill="${c}" d="${[...Array(32)].map((_,i)=>{const r=i%2?41:49,a=i*Math.PI/16;return(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}).join('')}Z"/></svg>`;
 // text: in, out, fx, class, style, html
 const T=[
-[0,1.08,'slam','t c x','top:1420px;font-size:230px;--sh:#2C1230','Rebecca'],[1.08,1.82,'slam','t c x','top:1420px;font-size:270px;--sh:#2C1230','Ashley'],[1.82,2.5,'slam','t c x','top:1420px;font-size:270px;--sh:#C4303F','Rachel'],
-[2.55,4,'up','t c','top:150px;font-size:210px;color:#F4583F','Pack the'],[2.95,4,'up','t c','top:350px;font-size:210px;color:#F4583F','cute shoes'],
-[4.02,4.5,'up','t c x','top:860px;font-size:150px;--sh:#5a3a7a','We’re going to'],
+[0,.88,'slam','t c x','top:1420px;font-size:230px;--sh:#2C1230','Rebecca'],[.88,1.58,'slam','t c x','top:1420px;font-size:270px;--sh:#2C1230','Ashley'],[1.58,2.42,'slam','t c x','top:1420px;font-size:270px;--sh:#C4303F','Rachel'],
+[2.46,3.8,'up','t c','top:150px;font-size:210px;color:#F4583F','Pack the'],[2.92,3.8,'up','t c','top:350px;font-size:210px;color:#F4583F','cute shoes'],
+[3.86,4.5,'up','t c x','top:860px;font-size:150px;--sh:#5a3a7a','We’re going to'],
 [4.5,6,'slam','t c x','top:700px;font-size:330px;--sh:#C4303F','Boston'],[4.95,6,'up','t c b','top:1030px;font-size:74px;font-weight:800','June 24–27, 2027'],
-[6.05,7.5,'pop','tag','left:680px;top:70px','#FFB04A|Thursday'],[6.45,7.5,'slam','t c band','top:830px;font-size:190px;background:#F4583F','Bags down'],
-[7.65,9.7,'up','t l x','top:1270px;font-size:170px;--sh:#C4303F','Straight'],[8.25,9.7,'up','t l x','top:1440px;font-size:170px;--sh:#C4303F','to the'],[8.75,9.7,'up','t l x','top:1610px;font-size:196px;--sh:#C4303F','rooftop'],
-[9.72,11.2,'up','t c b','top:120px;font-size:70px','Round one'],[10.4,11.2,'slam','t c x','top:210px;font-size:270px;--sh:#C4303F','A spritz'],
-[11.25,12.35,'up','t c b','top:120px;font-size:70px','Round two'],[12.36,13.5,'slam','t c x','top:120px;font-size:200px;--sh:#C4303F','Also a<br>spritz'],
-[14.15,15.5,'pop','tag','left:365px;top:240px','#FFD28A|Friday'],[14.75,15.5,'up','t c','top:1400px;font-size:150px;color:#FFD28A','Take<br>the boat to'],
-[15.52,16.6,'slam','t c x','top:700px;font-size:330px;color:#FFD28A;--sh:#7A2F8F','Salem'],
-[16.65,19.1,'pop','pill','left:50px;top:490px','Witches'],[17.3,19.1,'pop','pill','left:50px;top:1134px','Tarot cards'],[18.3,19.1,'pop','pill','left:50px;top:1778px;transform-origin:0 50%','A little black magic'],
-[20.42,23,'slam','t c x','top:930px;font-size:280px;color:#FFD28A;--sh:#7A2F8F','Wicked'],[21.06,23,'up','t c b','top:1260px;font-size:76px','(Literally.)'],
-[23.05,24.5,'pop','tag','left:60px;top:80px','#FF8DB7|Saturday'],[23.5,24.5,'up','t l x','top:1390px;font-size:220px;--sh:#EC3C80','Newbury<br>Street'],
-[24.55,25.6,'slam','t c x','top:210px;font-size:240px;--sh:#2C1230','Eight<br>blocks'],[25.05,25.6,'up','t c x','top:1450px;font-size:210px;--sh:#2C1230','of shops'],
-[25.65,28,'cnt','pill','right:50px;top:60px;font-size:66px;background:#EC3C80;color:#fff',''],
-[28.05,30,'up','t l x','top:1230px;font-size:150px;--sh:#EC3C80','Nobody asking'],[28.7,30,'up','t l x','top:1400px;font-size:190px;--sh:#EC3C80','if we’re<br>done yet'],
-[30.05,31,'slam','t c band','top:840px;font-size:170px;background:#EC3C80','Glam o’clock'],
-[31,31.5,'slam','t c x','top:820px;font-size:260px;--sh:#EC3C80','Raffles'],[31.5,32,'slam','t c x','top:820px;font-size:270px;--sh:#EC3C80','Hecate'],[32,32.5,'slam','t c x','top:700px;font-size:250px;--sh:#EC3C80','Equal<br>Measure'],[32.5,33,'slam','t c x','top:700px;font-size:270px;--sh:#EC3C80','The<br>Envoy'],[33,33.5,'slam','t c x','top:700px;font-size:290px;color:#FFD28A;--sh:#EC3C80','One<br>more'],
-[34.1,35.8,'pop','bub','left:60px;top:1390px;background:#fff;color:#2C1230;border-bottom-left-radius:12px','What happens in the group chat…'],
-[35.82,38,'pop','bub','right:60px;top:1330px;background:#EC3C80;color:#fff;border-bottom-right-radius:12px;font-size:76px;font-weight:800','STAYS in the group chat 💅'],
-[38.2,39.7,'pop','tag','left:680px;top:70px','#FFB04A|Sunday'],[38.95,39.7,'up','t c x','top:1500px;font-size:230px;--sh:#F4583F','Mimosas'],
-[39.85,41.1,'slam','t c x','top:210px;font-size:215px;--sh:#C4303F','Big<br>sunglasses'],
-[41.2,42.5,'slam','t c x','top:680px;font-size:260px;--sh:#EC3C80','One last<br>market'],
-[42.6,45,'slam','t c band','top:750px;font-size:140px;background:#EC3C80','Always room in<br>the suitcase'],
-[45.1,46.2,'slam','t c x','top:250px;font-size:200px;--sh:#2C1230','Three girls'],[46.22,47.2,'slam','t c x','top:1450px;font-size:190px;color:#FFD28A;--sh:#C4303F','Three nights'],
-[47.25,49.2,'up','t c x','top:330px;font-size:200px;--sh:#C4303F','One<br>wicked<br>good time'],
-[49.25,99,'slam','t c x','top:400px;font-size:300px;--sh:#C4303F','Boston'],[49.5,99,'slam','t c x','top:700px;font-size:240px;color:#FFD28A;--sh:#7A2F8F','+ Salem'],[49.9,99,'up','t c b','top:1080px;font-size:84px;font-weight:800','June 24–27, 2027'],[50.2,99,'up','t c b','top:1200px;font-size:62px;font-weight:600','Rebecca + Ashley + Rachel']];
+[6.35,8.35,'pop','tag','left:680px;top:70px','#FFB04A|Thursday'],[7.35,8.35,'slam','t c band','top:830px;font-size:190px;background:#F4583F','Bags down'],
+[8.45,10.05,'up','t l x','top:1270px;font-size:170px;--sh:#C4303F','Straight'],[8.88,10.05,'up','t l x','top:1440px;font-size:170px;--sh:#C4303F','to the'],[9.15,10.05,'up','t l x','top:1610px;font-size:196px;--sh:#C4303F','rooftop'],
+[10.07,11.38,'up','t c b','top:120px;font-size:70px','Round one'],[10.7,11.38,'slam','t c x','top:210px;font-size:270px;--sh:#C4303F','A spritz'],
+[11.42,12.38,'up','t c b','top:120px;font-size:70px','Round two'],[12.4,13.5,'slam','t c x','top:120px;font-size:200px;--sh:#C4303F','Also a<br>spritz'],
+[14.4,16.05,'pop','tag','left:365px;top:240px','#FFD28A|Friday'],[15.25,16.05,'up','t c','top:1400px;font-size:150px;color:#FFD28A','Take<br>the boat to'],
+[16.08,17.12,'slam','t c x','top:700px;font-size:330px;color:#FFD28A;--sh:#7A2F8F','Salem'],
+[17.15,20,'pop','pill','left:50px;top:490px','Witches'],[17.92,20,'pop','pill','left:50px;top:1134px','Tarot cards'],[18.98,20,'pop','pill','left:50px;top:1778px;transform-origin:0 50%','A little black magic'],
+[21.3,24,'slam','t c x','top:930px;font-size:280px;color:#FFD28A;--sh:#7A2F8F','Wicked'],[22.75,24,'up','t c b','top:1260px;font-size:76px','(Literally.)'],
+[24.35,26.6,'pop','tag','left:60px;top:80px','#FF8DB7|Saturday'],[25.2,26.6,'up','t l x','top:1390px;font-size:220px;--sh:#EC3C80','Newbury<br>Street'],
+[26.62,27.75,'slam','t c x','top:210px;font-size:240px;--sh:#2C1230','Eight<br>blocks'],[27.2,27.75,'up','t c x','top:1450px;font-size:210px;--sh:#2C1230','of shops'],
+[27.8,29.3,'cnt','pill','right:50px;top:60px;font-size:66px;background:#EC3C80;color:#fff',''],
+[29.35,31.5,'up','t l x','top:1230px;font-size:150px;--sh:#EC3C80','Nobody asking'],[29.8,31.5,'up','t l x','top:1400px;font-size:190px;--sh:#EC3C80','if we’re<br>done yet'],
+[32,33.5,'slam','t c band','top:840px;font-size:170px;background:#EC3C80','Glam o’clock'],
+[33.5,34,'slam','t c x','top:820px;font-size:260px;--sh:#EC3C80','Raffles'],[34,34.5,'slam','t c x','top:820px;font-size:270px;--sh:#EC3C80','Hecate'],[34.5,35,'slam','t c x','top:700px;font-size:250px;--sh:#EC3C80','Equal<br>Measure'],[35,35.5,'slam','t c x','top:700px;font-size:270px;--sh:#EC3C80','The<br>Envoy'],[35.5,36.5,'slam','t c x','top:700px;font-size:290px;color:#FFD28A;--sh:#EC3C80','One<br>more'],
+[34.9,36.5,'pop','pill','left:172px;top:1660px','Back Bay to the harbor'],
+[36.6,38.25,'pop','bub','left:60px;top:1390px;background:#fff;color:#2C1230;border-bottom-left-radius:12px','What happens in the group chat…'],
+[38.3,40,'pop','bub','right:60px;top:1330px;background:#EC3C80;color:#fff;border-bottom-right-radius:12px;font-size:76px;font-weight:800','STAYS in the group chat 💅'],
+[40.4,42.35,'pop','tag','left:680px;top:70px','#FFB04A|Sunday'],[41.35,42.35,'up','t c x','top:1500px;font-size:230px;--sh:#F4583F','Mimosas'],
+[42.45,43.65,'slam','t c x','top:210px;font-size:215px;--sh:#C4303F','Big<br>sunglasses'],
+[43.75,45.1,'slam','t c x','top:680px;font-size:260px;--sh:#EC3C80','One last<br>market'],
+[45.25,47.5,'slam','t c band','top:750px;font-size:140px;background:#EC3C80','Always room in<br>the suitcase'],
+[47.9,48.95,'slam','t c x','top:250px;font-size:200px;--sh:#2C1230','Three girls'],[48.97,49.9,'slam','t c x','top:1450px;font-size:190px;color:#FFD28A;--sh:#C4303F','Three nights'],
+[49.95,51.8,'up','t c x','top:330px;font-size:200px;--sh:#C4303F','One<br>wicked<br>good time'],
+[51.85,99,'slam','t c x','top:240px;font-size:300px;--sh:#C4303F','Boston'],[52.1,99,'slam','t c x','top:540px;font-size:240px;color:#FFD28A;--sh:#7A2F8F','+ Salem'],[52.5,99,'up','t c b','top:900px;font-size:84px;font-weight:800','June 24–27, 2027'],
+[53,99,'pop','pic','left:250px;top:1080px;width:580px;height:580px','<img src="im/trioend.jpg">'],[53.4,99,'up','t c b','top:1700px;font-size:62px;font-weight:600','Rebecca + Ashley + Rachel']];
 const imgs={};let N;const nm={};
 const tx=document.getElementById('tx'),pn=document.getElementById('pn'),bg=document.getElementById('bg'),gr=document.getElementById('gr');
 const E=T.map(([a,b,fx,c,st,h])=>{const e=document.createElement('div');e.className=c;e.style.cssText=st;if(c=='tag'){const[k,s]=h.split('|');e.innerHTML=burst(k)+`<b>${s}</b>`}else e.innerHTML=h;tx.append(e);return{e,a,b,fx}});
@@ -97,7 +100,7 @@ const bats=document.createElementNS('http://www.w3.org/2000/svg','svg');bats.set
 let q=9;const R=()=>(q=(q*16807)%2147483647)/2147483647;const conf=[...Array(190)].map(()=>({x:R()*1080,v:R(),p:R()*6.3,s:16+R()*24,c:['#F4583F','#FFD28A','#FFF1E6','#EC3C80','#FFB04A'][R()*5|0]}));
 const src=(s,u)=>s.startsWith('c:')?`fr/${s.slice(2)}/${String(Math.max(1,Math.min(nm[s.slice(2)],1+Math.floor(u*24+.01)))).padStart(3,'0')}.jpg`:`im/${s}.jpg`;
 let cur=-1,P=[],M=[];
-async function seek(t){const i=S.findIndex(s=>t>=s[0]-1e-4&&t<s[1]-1e-4),s=S[i],u=t-s[0],D=Math.min(s[1],52.5)-s[0];
+async function seek(t){const i=S.findIndex(s=>t>=s[0]-1e-4&&t<s[1]-1e-4),s=S[i],u=t-s[0],D=Math.min(s[1],55.5)-s[0];
  if(i!=cur){cur=i;bg.style.background=s[2]||'#2C1230';bg.innerHTML='';M=[];if(s[5]){for(let r=0;r<8;r++){const m=document.createElement('div');m.className='mq';m.style.top=(r*246-20)+'px';m.style.color=s[5][1];m.textContent=(s[5][0]+' ').repeat(7);bg.append(m);M.push(m)}}
   pn.innerHTML='';P=s[3].map(([k,r,rad,rot,dl])=>{const d=document.createElement('div');d.className='p';d.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px;border-radius:${rad||0}px`;if(s[5])d.style.boxShadow='0 0 0 16px #FFF1E6';const im=new Image();d.append(im);pn.append(d);return{d,im,k,rot:rot||0,dl:dl||0,rad}});gr.style.background=s[4]||'none'}
  M.forEach((m,r)=>m.style.transform=`translateX(${(r%2?-900+u*420:-200-u*420)}px)`);
@@ -106,10 +109,10 @@ async function seek(t){const i=S.findIndex(s=>t>=s[0]-1e-4&&t<s[1]-1e-4),s=S[i],
   p.im.style.transform=`scale(${1+(full?.10*(1-e):0)+.055*v/Math.max(.6,D)+.012*Math.max(0,1-((t*2)%1)*3)})${p.rot==180?' rotate(180deg)':''}`;
   const h=src(p.k,v);if(p.h!==h){p.h=h;p.im.src=h;return p.im.decode()}}));
  E.forEach(({e,a,b,fx})=>{const v=t-a;if(v<-1e-4||t>=b-1e-4){e.style.opacity=0;return}if(fx=='slam'){e.style.opacity=cl(v/.05+.3);e.style.transform=`scale(${1+.55*(1-eo(v/.2))}) rotate(-4deg)`}else if(fx=='pop'){e.style.opacity=1;e.style.transform=`scale(${.3+.7*bk(v/.32)})`+(e.className=='tag'?` rotate(${-10+Math.sin(t*3)*4}deg)`:'')}else if(fx=='up'){e.style.opacity=cl(v/.12);e.style.transform=`translateY(${(1-eo(v/.3))*110}px)`}else{e.style.opacity=1;const n=3+Math.floor(v*2)*2;e.textContent='Bags: '+n;e.style.transform=`scale(${1+.18*Math.max(0,1-((v*2)%1)*3)})`}});
- cards.style.visibility=t>=19.1&&t<20.4?'visible':'hidden';cards.querySelectorAll('.card').forEach((c,j)=>{const e=eo((t-19.1-j*.06)/.25),f=eo((t-19.35-j*.25)/.35)*180,on=t>=19.1&&t<20.4;c.style.transform=`translateY(${(1-e)*900}px) rotate(${(j-1)*5}deg) rotateY(${f}deg)`;c.children[0].style.visibility=on&&f<90?'visible':'hidden';c.children[1].style.visibility=on&&f>=90?'visible':'hidden';c.children[1].style.transform='rotateY(180deg)'});
- bats.style.visibility=t>=20.4&&t<23?'visible':'hidden';[...bats.children].forEach((b,j)=>{const w=(t-20.3-j*.13)/1.9,z=1+.45*(j%4);b.setAttribute('transform',`translate(${-180+w*1500} ${820-w*620+Math.sin(t*5+j)*50+j*62-240}) scale(${z} ${z*(.66+.34*Math.sin(t*19+j*2))})`)});
- const g=document.getElementById('cf').getContext('2d');g.clearRect(0,0,1080,1920);[[4.5,6],[49.2,52.5]].forEach(([a,b])=>{if(t<a||t>=b)return;conf.forEach(c=>{const w=t-a,y=-60-c.v*(b-a>2?2300:1000)+w*(900+c.v*500);if(y<-40||y>1960)return;g.save();g.translate(c.x+Math.sin(w*2+c.p)*50,y);g.rotate(w*3+c.p);g.scale(1,Math.cos(w*6+c.p));g.fillStyle=c.c;g.fillRect(-c.s/2,-c.s/3,c.s,c.s*.66);g.restore()})});
- if(t>52){g.fillStyle=`rgba(44,18,48,${cl((t-52)/.45)})`;g.fillRect(0,0,1080,1920)}return 1}
-Object.assign(nm,{bb:72,bt:72,cat:41,mk:31,moon:77,n1:35,n2:28,n3:29,p1:65,p2:53,p3:59,pack:107,s1:83,s2:53,sh:42,sil:58,w1:70,w2:82,w3:38,wake:46,wing:24,zip:92,});
-window.ready=(async()=>{for(const f of['400 100px Shrikhand','500 40px Outfit','600 40px Outfit','700 40px Outfit','800 40px Outfit'])await document.fonts.load(f);await document.fonts.ready;let sh=0;document.querySelectorAll('.t').forEach(e=>{e.style.whiteSpace='nowrap';e.innerHTML='<span style="display:inline-block">'+e.innerHTML+'</span>';const w=e.firstChild.offsetWidth,m=e.classList.contains('l')?930:950;if(w>m){e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*m/w)+'px';sh++}});return sh+' fitted '+document.fonts.check('400 100px Shrikhand')+' '+S.length+' shots'})();
+ cards.style.visibility=t>=20&&t<21.28?'visible':'hidden';cards.querySelectorAll('.card').forEach((c,j)=>{const e=eo((t-20-j*.06)/.25),f=eo((t-20.2-j*.25)/.35)*180,on=t>=20&&t<21.28;c.style.transform=`translateY(${(1-e)*900}px) rotate(${(j-1)*5}deg) rotateY(${f}deg)`;c.children[0].style.visibility=on&&f<90?'visible':'hidden';c.children[1].style.visibility=on&&f>=90?'visible':'hidden';c.children[1].style.transform='rotateY(180deg)'});
+ bats.style.visibility=t>=21.28&&t<24?'visible':'hidden';[...bats.children].forEach((b,j)=>{const w=(t-21.2-j*.13)/1.9,z=1+.45*(j%4);b.setAttribute('transform',`translate(${-180+w*1500} ${820-w*620+Math.sin(t*5+j)*50+j*62-240}) scale(${z} ${z*(.66+.34*Math.sin(t*19+j*2))})`)});
+ const g=document.getElementById('cf').getContext('2d');g.clearRect(0,0,1080,1920);[[4.5,6],[51.8,55.5]].forEach(([a,b])=>{if(t<a||t>=b)return;conf.forEach(c=>{const w=t-a,y=-60-c.v*(b-a>2?2300:1000)+w*(900+c.v*500);if(y<-40||y>1960)return;g.save();g.translate(c.x+Math.sin(w*2+c.p)*50,y);g.rotate(w*3+c.p);g.scale(1,Math.cos(w*6+c.p));g.fillStyle=c.c;g.fillRect(-c.s/2,-c.s/3,c.s,c.s*.66);g.restore()})});
+ if(t>55){g.fillStyle=`rgba(44,18,48,${cl((t-55)/.45)})`;g.fillRect(0,0,1080,1920)}return 1}
+Object.assign(nm,{bb:72,bt:72,cat:41,mk:58,moon:74,n1:42,n2:42,n3:42,p1:50,p2:45,p3:55,pack:107,s1:61,s2:41,s3:48,sh:72,sil:55,trio:42,w1:77,w2:93,w3:36,wake:58,wing:26,zip:85});
+window.ready=(async()=>{for(const f of['400 100px Shrikhand','500 40px Outfit','600 40px Outfit','700 40px Outfit','800 40px Outfit'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));let sh=0;document.querySelectorAll('.t').forEach(e=>{e.style.whiteSpace='nowrap';e.innerHTML='<span style="display:inline-block">'+e.innerHTML+'</span>';const w=e.firstChild.offsetWidth,m=e.classList.contains('l')?930:950;if(w>m){e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*m/w)+'px';sh++}});return sh+' fitted '+document.fonts.check('400 100px Shrikhand')+' '+S.length+' shots'})();
 </script>

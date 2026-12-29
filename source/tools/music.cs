@@ -18,25 +18,21 @@ public static class Music {
    if(k%4==1||k%4==2){Chord(t+0.25,Up(CH[c]),0.16,0.06*g,0.4,0,0.4);}
    if(bell){int[] a=Up(CH[c]);int[] p={0,2,3,1};Bell(t,a[p[k%4]]+12,0.075,k%2==0?0.35:-0.35,5,0.5);Bell(t+0.25,a[p[(k+2)%4]]+12,0.055,k%2==0?-0.35:0.35,6,0.5);}}}
  static int[] Up(int[] a){int[] r=new int[a.Length];for(int i=0;i<a.Length;i++)r[i]=a[i]+12;return r;}
- public static void Make(string path){double T=52.5;int n=(int)(T*SR);L=new double[n];R=new double[n];SL=new double[n];SR_=new double[n];
-  // 0-6 intro: filtered pad and claps building, hit on BOSTON at 4
-  Chord(0,CH[0],2,0.05,0.06,0.5,0.4);Chord(2,CH[1],2,0.05,0.1,0.5,0.4);for(int k=0;k<8;k++){Kick(k*0.5,0.45);Noise(k*0.5+0.25,0.06,60,0.1,0.75,0.2,0);}
+ public static void Make(string path){double T=56.0;int n=(int)(T*SR);L=new double[n];R=new double[n];SL=new double[n];SR_=new double[n];
+  Chord(0,CH[0],2,0.05,0.06,0.5,0.4);Chord(2,CH[1],2.5,0.05,0.1,0.5,0.4);for(int k=0;k<8;k++){Kick(k*0.5,0.45);Noise(k*0.5+0.25,0.06,60,0.1,0.75,0.2,0);}
   Riser(2.4,2.1,0.4);Kick(4,0.45);for(int k=0;k<6;k++)Clap(3+k*0.25,0.1+0.04*k);Crash(4.5,0.34);Glam(4.5,3,3,true,1);
-  Crash(6,0.22);Glam(6,14,0,true,0.95); // Thu 6-13 ; falls away
-  Bell(13,69,0.08,0,1.5,0.9);Bell(13.5,68,0.08,0,1.5,0.9);
-  // Salem 14-23: music box in A harmonic minor, heartbeat
-  int[][] S={new[]{45,52,57,60},new[]{41,53,57,60},new[]{38,53,57,62},new[]{40,52,56,59}};
-  int[] mel={81,84,88,84,81,80,81,76, 77,81,84,81,77,76,77,72, 74,77,81,86,84,83,81,80, 76,80,83,86,84,83,80,76};
-  for(int c=0;c<4;c++)Chord(14+c*2,S[c],2.1,0.045,0.05,0,0.6);
-  for(int k=0;k<32;k++)Bell(14+k*0.25,mel[k],0.1,k%2==0?0.3:-0.3,3,0.8);
-  for(int c=0;c<8;c++){Kick(14+c,0.6);Kick(14.22+c,0.38);}
-  Riser(21,2,0.6);for(int k=0;k<8;k++)Clap(22+k*0.125,0.08+0.03*k);
-  Crash(23,0.34);Glam(23,14,0,true,1.05); // Newbury 23-30
-  Crash(30,0.3);Glam(30,16,1,false,1.2);for(int k=0;k<32;k++){int[] a=Up(CH[(1+k/8)%4]);int[] p={0,1,2,3,2,1,3,2};Chord(30+k*0.25,new[]{a[p[k%8]]},0.13,0.10,0.5,0,0.35);} // bars 30-38
-  // Sunday 38-45: softer
-  for(int c=0;c<4;c++){double t=38+c*2;double len=c==3?1:2;Chord(t,CH[c],len,0.05,0.11,0.5,0.4);Bell(t,CH[c][3]+12,0.07,0.2,2.5,0.7);Bell(t+0.75,CH[c][2]+12,0.06,-0.2,2.5,0.7);}
-  for(int k=0;k<14;k++){Kick(38+k*0.5,0.5);if(k%2==1)Clap(38+k*0.5,0.12);int c=(k/4)%4;Bass(38+k*0.5,RT[c],0.3,0.45);Noise(38.25+k*0.5,0.05,70,0.08,0.75,0.2,0);}
-  Riser(43.5,1.5,0.45);Crash(45,0.34);Glam(45,10,0,true,1.1);Kick(50,0.9);Crash(50,0.35);Chord(50,new[]{53,60,64,69,76},2.4,0.06,0.25,0,0.6);Bell(50,88,0.12,0.2,1.8,0.8);Bell(50.12,93,0.1,-0.2,1.8,0.8);Bass(50,41,1.4,0.6);
+  Crash(6,0.22);Glam(6,14,0,true,0.95); Bell(13,69,0.08,0,1.5,0.9);Bell(13.5,68,0.08,0,1.5,0.9);
+  int[][] S={new[]{45,52,57,60},new[]{41,53,57,60},new[]{38,53,57,62},new[]{40,52,56,59},new[]{40,52,56,62}};
+  int[] mel={81,84,88,84,81,80,81,76, 77,81,84,81,77,76,77,72, 74,77,81,86,84,83,81,80, 76,80,83,86,84,83,80,76, 80,83,86,88,86,83,80,83};
+  for(int c=0;c<5;c++)Chord(14+c*2,S[c],2.1,0.045,0.05,0,0.6);
+  for(int k=0;k<40;k++)Bell(14+k*0.25,mel[k],0.1,k%2==0?0.3:-0.3,3,0.8);
+  for(int c=0;c<9;c++){Kick(14+c,0.6);Kick(14.22+c,0.38);}
+  Riser(22,2,0.6);for(int k=0;k<8;k++)Clap(23+k*0.125,0.08+0.03*k);
+  Crash(24,0.34);Glam(24,15,0,true,1.05);
+  Crash(31.5,0.3);Glam(31.5,17,1,false,1.2);for(int k=0;k<34;k++){int[] a=Up(CH[(1+k/8)%4]);int[] p={0,1,2,3,2,1,3,2};Chord(31.5+k*0.25,new[]{a[p[k%8]]},0.13,0.10,0.5,0,0.35);}
+  for(int c=0;c<4;c++){double t=40+c*2;double len=c==3?1.5:2;Chord(t,CH[c],len,0.05,0.11,0.5,0.4);Bell(t,CH[c][3]+12,0.07,0.2,2.5,0.7);Bell(t+0.75,CH[c][2]+12,0.06,-0.2,2.5,0.7);}
+  for(int k=0;k<15;k++){Kick(40+k*0.5,0.5);if(k%2==1)Clap(40+k*0.5,0.12);int c=(k/4)%4;Bass(40+k*0.5,RT[c],0.3,0.45);Noise(40.25+k*0.5,0.05,70,0.08,0.75,0.2,0);}
+  Riser(46,1.5,0.45);Crash(47.5,0.34);Glam(47.5,12,0,true,1.1);Kick(53.5,0.9);Crash(53.5,0.35);Chord(53.5,new[]{53,60,64,69,76},2.4,0.06,0.25,0,0.6);Bell(53.5,88,0.12,0.2,1.8,0.8);Bell(53.62,93,0.1,-0.2,1.8,0.8);Bass(53.5,41,1.4,0.6);
   // reverb
   int[] cd={1557,1617,1491,1422,1277,1356};for(int ch=0;ch<2;ch++){double[] inp=ch==0?SL:SR_;double[] o=ch==0?L:R;double[] wet=new double[n];foreach(int d0 in cd){int d=d0+ch*23;double[] buf=new double[d];double lp=0;int p=0;for(int i=0;i<n;i++){double y=buf[p];lp+=(y-lp)*0.6;buf[p]=inp[i]+lp*0.84;wet[i]+=y;p=(p+1)%d;}}
    foreach(int d0 in new[]{225,556,441}){double[] buf=new double[d0+ch*11];int p=0;for(int i=0;i<n;i++){double bo=buf[p];double y=-wet[i]+bo;buf[p]=wet[i]+bo*0.5;wet[i]=y;p=(p+1)%buf.Length;}}for(int i=0;i<n;i++)o[i]+=wet[i]*0.13;}
