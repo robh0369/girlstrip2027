@@ -187,7 +187,7 @@ if(!calm&&"IntersectionObserver" in window){var io=new IntersectionObserver(func
 var o=document.getElementById("ovl"),v=document.getElementById("vid"),x=document.getElementById("vx"),last;
 function fs(){return document.fullscreenElement||document.webkitFullscreenElement}
 function close(){if(o.hidden)return;v.pause();o.hidden=true;document.body.style.overflow="";if(fs()){var q=document.exitFullscreen||document.webkitExitFullscreen;var r=q&&q.call(document);if(r&&r.catch)r.catch(function(){})}if(!calm){var z=pv.play();if(z&&z.catch)z.catch(function(){})}if(last)last.focus()}
-function open(b){last=b;pv.pause();if(!v.src)v.src="videos/boston-salem.mp4?v=3";v.currentTime=0;o.hidden=false;document.body.style.overflow="hidden";var q=o.requestFullscreen||o.webkitRequestFullscreen;if(q){try{var r=q.call(o);if(r&&r.catch)r.catch(function(){})}catch(e){}}var p=v.play();if(p&&p.catch)p.catch(function(){});x.focus()}
+function open(b){last=b;pv.pause();if(!v.src)v.src="videos/boston-salem.mp4?v=4";v.currentTime=0;o.hidden=false;document.body.style.overflow="hidden";var q=o.requestFullscreen||o.webkitRequestFullscreen;if(q){try{var r=q.call(o);if(r&&r.catch)r.catch(function(){})}catch(e){}}var p=v.play();if(p&&p.catch)p.catch(function(){});x.focus()}
 document.querySelectorAll(".hype").forEach(function(b){b.addEventListener("click",function(){open(b)})});
 x.onclick=close;v.addEventListener("ended",close);["fullscreenchange","webkitfullscreenchange"].forEach(function(n){document.addEventListener(n,function(){if(!fs())close()})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
