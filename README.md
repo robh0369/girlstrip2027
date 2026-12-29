@@ -6,5 +6,4 @@ Itinerary page and hype video for Rebecca, Ashley and Rachel, June 24–27, 2027
 
 - `index.html`: the whole page. `images/` and `videos/` sit beside it.
 - `videos/voiceover-boston-salem.md`: the voiceover script and voice settings.
-- `source/`: the video timeline page, music, renderer and audio mix.
-- `CREDITS.md`: photo credits and licenses.
+- `source/`: page template, video timeline, music, renderer and audio mix. Stock clips are not stored here.
