@@ -26,9 +26,9 @@ const dk='linear-gradient(180deg,rgba(44,18,48,.12) 40%,rgba(44,18,48,.88) 88%)'
 // start, end, bg colour, panels [src, rect, radius, rotate, delay], overlay, marquee
 const W=[90,510,900,900];
 const S=[
-[0,.88,'#F4583F',[['c:n1',W,450]],'',['Rebecca','#FF7A62']],
-[.88,1.58,'#EC3C80',[['c:n2',W,450]],'',['Ashley','#FF62A0']],
-[1.58,2.42,'#FFB04A',[['c:n3',W,450]],'',['Rachel','#FFC67B']],
+[0,.88,'#F4583F',[['rebecca',W,450]],'',['Rebecca','#FF7A62']],
+[.88,1.58,'#EC3C80',[['ashley',W,450]],'',['Ashley','#FF62A0']],
+[1.58,2.42,'#FFB04A',[['rachel',W,450]],'',['Rachel','#FFC67B']],
 [2.42,3.8,'#CFD2D6',[['17918300',F[0]]]],
 [3.8,4.5,'',[['c:wing',F[0]]]],
 [4.5,6,'',[['27062463',F[0]]],mid],
@@ -55,9 +55,9 @@ const S=[
 [42.35,43.65,'#FFB04A',[['c:cat',[40,560,1000,1000],500]],'',['meow','#FFC67B']],
 [43.65,45.1,'',[['12421004',F[0]]],mid],
 [45.1,47.5,'#EC3C80',[['c:pack',T2[0]],['c:zip',T2[1],0,0,.25]]],
-[47.5,48.95,'#F4583F',[['c:trio',[-30,560,1140,820],0,3]],'',['cheers cheers','#FF7A62']],
+[47.5,48.95,'#F4583F',[['trio',[-30,640,1140,613],0,3]],'',['cheers cheers','#FF7A62']],
 [48.95,49.9,'',[['17424551',F[0]]],dk],
-[49.9,51.8,'',[['triofull',F[0]]],dk],
+[49.9,51.8,'#EC3C80',[['rebecca',[50,80,480,480],240],['ashley',[550,80,480,480],240],['rachel',[300,560,480,480],240]],'',['wicked wicked','#FF62A0']],
 [51.8,99,'',[['27062463',F[0]]],mid]];
 const burst=c=>`<svg viewBox="-50 -50 100 100"><path fill="${c}" d="${[...Array(32)].map((_,i)=>{const r=i%2?41:49,a=i*Math.PI/16;return(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}).join('')}Z"/></svg>`;
 // text: in, out, fx, class, style, html
@@ -90,7 +90,7 @@ const T=[
 [47.9,48.95,'slam','t c x','top:250px;font-size:200px;--sh:#2C1230','Three girls'],[48.97,49.9,'slam','t c x','top:1450px;font-size:190px;color:#FFD28A;--sh:#C4303F','Three nights'],
 [49.95,51.8,'up','t c x','top:1190px;font-size:200px;--sh:#C4303F','One<br>wicked<br>good time'],
 [51.85,99,'slam','t c x','top:240px;font-size:300px;--sh:#C4303F','Boston'],[52.1,99,'slam','t c x','top:540px;font-size:240px;color:#FFD28A;--sh:#7A2F8F','+ Salem'],[52.5,99,'up','t c b','top:900px;font-size:84px;font-weight:800','June 24–27, 2027'],
-[53,99,'pop','pic','left:250px;top:1080px;width:580px;height:580px','<img src="im/trioend.jpg">'],[53.4,99,'up','t c b','top:1700px;font-size:62px;font-weight:600','Rebecca + Ashley + Rachel']];
+[53,99,'pop','pic','left:40px;top:1070px;width:1000px;height:600px;border-radius:56px','<img src="im/trio.jpg">'],[53.4,99,'up','t c b','top:1700px;font-size:62px;font-weight:600','Rebecca + Ashley + Rachel']];
 const imgs={};let N;const nm={};
 const tx=document.getElementById('tx'),pn=document.getElementById('pn'),bg=document.getElementById('bg'),gr=document.getElementById('gr');
 const E=T.map(([a,b,fx,c,st,h])=>{const e=document.createElement('div');e.className=c;e.style.cssText=st;if(c=='tag'){const[k,s]=h.split('|');e.innerHTML=burst(k)+`<b>${s}</b>`}else e.innerHTML=h;tx.append(e);return{e,a,b,fx}});
@@ -113,6 +113,6 @@ async function seek(t){const i=S.findIndex(s=>t>=s[0]-1e-4&&t<s[1]-1e-4),s=S[i],
  bats.style.visibility=t>=21.28&&t<24?'visible':'hidden';[...bats.children].forEach((b,j)=>{const w=(t-21.2-j*.13)/1.9,z=1+.45*(j%4);b.setAttribute('transform',`translate(${-180+w*1500} ${820-w*620+Math.sin(t*5+j)*50+j*62-240}) scale(${z} ${z*(.66+.34*Math.sin(t*19+j*2))})`)});
  const g=document.getElementById('cf').getContext('2d');g.clearRect(0,0,1080,1920);[[4.5,6],[49.9,55.5]].forEach(([a,b])=>{if(t<a||t>=b)return;conf.forEach(c=>{const w=t-a,y=-60-c.v*(b-a>2?2300:1000)+w*(900+c.v*500);if(y<-40||y>1960)return;g.save();g.translate(c.x+Math.sin(w*2+c.p)*50,y);g.rotate(w*3+c.p);g.scale(1,Math.cos(w*6+c.p));g.fillStyle=c.c;g.fillRect(-c.s/2,-c.s/3,c.s,c.s*.66);g.restore()})});
  if(t>55){g.fillStyle=`rgba(44,18,48,${cl((t-55)/.45)})`;g.fillRect(0,0,1080,1920)}return 1}
-Object.assign(nm,{gl:53,bb:72,bt:72,cat:41,mk:58,moon:74,n1:42,n2:42,n3:42,p1:50,p2:45,p3:55,pack:107,s1:61,s2:41,s3:48,sh:72,sil:55,trio:42,w1:77,w2:93,w3:36,wake:58,wing:26,zip:85});
+Object.assign(nm,{gl:53,bb:72,bt:72,cat:41,mk:58,moon:74,p1:50,p2:45,p3:55,pack:107,s1:61,s2:41,s3:48,sh:72,sil:55,w1:77,w2:93,w3:36,wake:58,wing:26,zip:85});
 window.ready=(async()=>{for(const f of['400 100px Shrikhand','500 40px Outfit','600 40px Outfit','700 40px Outfit','800 40px Outfit'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));let sh=0;document.querySelectorAll('.t').forEach(e=>{e.style.whiteSpace='nowrap';e.innerHTML='<span style="display:inline-block">'+e.innerHTML+'</span>';const w=e.firstChild.offsetWidth,m=e.classList.contains('l')?930:950;if(w>m){e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*m/w)+'px';sh++}});return sh+' fitted '+document.fonts.check('400 100px Shrikhand')+' '+S.length+' shots'})();
 </script>
