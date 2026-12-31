@@ -1,5 +1,5 @@
 # Chicago hype video: script and shots (1080x1920)
-Voice: dry, seen-it-all L conductor. House beat. Real photos of the girls, no generated people.
+Voice: ElevenLabs "Tinakka - Conversational" (US, Chicago), Eleven v4, stability 50, similarity 75. House beat. Real photos of the girls, no generated people.
 
 Open [ding-dong] "This is a girls trip train. Rebecca. Ashley. Rachel. Let's go, ladies, I'm not holding it."
   doors opening 18398818, portraits of the girls in the train windows 33149853
@@ -14,3 +14,6 @@ Sunday "Sunday. Brunch, pastries for the road, then the Midwest goodbye. Expect 
 Close "Three girls, two nights, one train. See you in June. Doors closing." [ding-dong]
   skyline over the pond 39481172, trio.jpg
 Numbers are Pexels video IDs: https://www.pexels.com/video/ID/
+
+Build: chicago/clips.sh (frames), chicago/audio.py (music, sounds, mix), chicago/video.html + render.py (picture).
+Extra stills from Unsplash: rooftop 1711861399198, alley door 1579662908513, night skyline 1611706830355, tiki 1779249430178, Z Bar 1747095525296, city lights 1702563388858.
