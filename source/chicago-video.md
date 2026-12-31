@@ -1,7 +1,7 @@
 # Chicago hype video: script and shots (1080x1920)
-Voice: ElevenLabs "Tinakka - Conversational" (US, Chicago), Eleven v4, stability 50, similarity 75. House beat. Real photos of the girls, no generated people.
+Voice: ElevenLabs "Ennie - Soft & Professional" (US, Chicago), Eleven v4, stability 50, similarity 75, directed "strong Chicago accent, upbeat, bright, smiling". House beat. Real photos of the girls, no generated people.
 
-Open [ding-dong] "This is a girls trip train. Rebecca. Ashley. Rachel. Let's go, ladies, I'm not holding it."
+Open [ding-dong] "This is a girls trip train! Rebecca. Ashley. Rachel. Let's go, ladies, I'm not holding it."
   doors opening 18398818, portraits of the girls in the train windows 33149853
 Friday "This is Friday. Dinner's deep dish. Do not call it a casserole. Then doors open on the rooftop side. It's cooler by the lake, so grab a jacket."
   loop train, page photo deepdish.jpg, rooftop photo, skyline over the pond

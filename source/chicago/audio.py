@@ -99,12 +99,20 @@ def load(n):
 vo=np.zeros(N)
 def pa(y):
     z=np.tanh(flt(y,'bandpass',[380,3600],2)*5)*.2;d=int(.09*SR);z2=z.copy();z2[d:]+=.28*z[:-d];return z2*1.15
-V=[('L1a',1.5,[(0,1.75)]),('L7a',12.0,[(0,1.2)]),('L8a',22.75,[(0,1.2)]),('L3a',29.0,[(0,.85)]),('L4a',35.75,[]),('L5b',43.5,[(0,.85)]),('L6a',51.5,[(4.6,6)])]
-for n,o,p in V:
-    y=load(n);z=y.copy()
-    for s,e in p:
-        w=pa(y);i,j=int(s*SR),min(len(y),int(e*SR));z[i:j]=w[i:j]
-    i=int(o*SR);vo[i:i+len(z)]+=z[:N-i]
+# file: (cut from, cut to, place at, loudspeaker effect). The laugh in "open" (4.46-5.04) is left out.
+V={'open':[(0,2.02,1.5,1),(2.03,2.89,3.51,0),(2.89,3.64,4.5,0),(3.64,4.46,5.44,0),(5.04,6.11,7.49,0),(6.11,7.4,8.62,0)],
+'friday':[(0,1.25,12.0,1),(1.3,2.85,13.36,0),(2.95,5.12,14.74,0),(5.28,7.42,17.42,0),(7.48,9.95,19.87,0)],
+'saturday':[(0,1.28,22.78,1),(1.35,3.68,24.1,0),(3.68,4.4,26.65,0),(4.4,5.6,27.35,0)],
+'armitage':[(0,.9,29.0,1),(1.05,3.5,30.15,0),(3.6,4.3,33.05,0),(4.4,5.45,33.9,0)],
+'bar':[(0,1.52,35.8,0),(1.55,3.55,37.4,0),(3.66,5.6,39.26,0)],
+'sunday':[(0,.92,43.43,1),(.98,1.7,44.55,0),(1.7,2.96,45.33,0),(2.96,4.7,46.78,0),(4.75,6.05,49.3,0)],
+'end':[(.05,.96,51.48,0),(.98,1.64,52.62,0),(1.66,2.82,53.6,0),(2.95,4.05,54.77,0),(4.08,5.3,56.19,1)]}
+for n,cuts in V.items():
+    y=load(n)
+    for s0,e0,at,p in cuts:
+        z=y[int(s0*SR):int(e0*SR)].copy();h=int(.012*SR);z[:h]*=np.linspace(0,1,h);z[-2*h:]*=np.linspace(1,0,2*h)
+        if p:z=pa(z)
+        i=int(at*SR);z=z[:N-i];vo[i:i+len(z)]+=z
 vo=flt(vo,'highpass',80);c=np.sqrt(np.maximum(1e-9,flt(vo**2,'lowpass',12,1)));gain=np.where(c>.1,(c/.1)**-.45,1);vo=vo*gain*1.5
 env=np.sqrt(np.maximum(0,flt(vo**2,'lowpass',3,1)));dk=1-.62*np.clip(env/.07,0,1)
 vv=np.stack([fftconvolve(vo,ir[c])[:N] for c in(0,1)])*.045
