@@ -2,12 +2,12 @@
 import numpy as np,subprocess as S,sys
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-SR=48000;T=55.0;N=int(T*SR);r=np.random.default_rng(7);B=.5
+SR=48000;T=61.0;OFF=0;N=int(T*SR);r=np.random.default_rng(7);B=.5
 f=lambda m:440*2**((m-69)/12);tm=lambda d:np.arange(int(d*SR))/SR
 def flt(x,k,c,o=2):return sosfilt(butter(o,c,k,fs=SR,output='sos'),x)
 dry=np.zeros((2,N));wet=np.zeros((2,N));drum=np.zeros((2,N));duck=np.ones(N)
 def add(t,x,g=1,pan=0,bus=None,send=0):
-    i=int(t*SR);
+    i=int((t+OFF)*SR)
     if i>=N:return
     x=x[:N-i];b=dry if bus is None else bus
     for c,p in((0,1-pan),(1,1+pan)):
@@ -16,7 +16,7 @@ def add(t,x,g=1,pan=0,bus=None,send=0):
 def kick(t,g=.9):
     x=tm(.34);ph=2*np.pi*np.cumsum(47+130*np.exp(-x*36))/SR
     add(t,np.sin(ph)*np.exp(-x*8.5)+.25*r.standard_normal(len(x))*np.exp(-x*400),g,bus=drum)
-    i=int(t*SR);n=int(.3*SR);
+    i=int((t+OFF)*SR);n=int(.3*SR);
     if i<N:e=.3+.7*np.minimum(1,np.arange(n)/n*1.25)**1.4;duck[i:i+n]=np.minimum(duck[i:i+n],e[:max(0,min(n,N-i))])
 def nz(d,dec,lo,hi):x=tm(d);return flt(r.standard_normal(len(x)),'bandpass',[lo,hi])*np.exp(-x*dec)
 def clap(t,g=.5):
@@ -38,7 +38,7 @@ def pad(t,ms,d,g=.03,cut=1400):
             y[0]+=s*(1-p);y[1]+=s*(1+p)
     e=np.minimum(1,x*6)*np.minimum(1,(d-x)*5)
     for c in(0,1):
-        z=flt(y[c],'lowpass',cut)*e*g;i=int(t*SR);z=z[:N-i];dry[c,i:i+len(z)]+=z;wet[c,i:i+len(z)]+=z*.4
+        z=flt(y[c],'lowpass',cut)*e*g;i=int((t+OFF)*SR);z=z[:N-i];dry[c,i:i+len(z)]+=z;wet[c,i:i+len(z)]+=z*.4
 def bell(t,m,g=.2,dec=2.2,p=0):
     x=tm(2.4);y=(np.sin(2*np.pi*f(m)*x)+.35*np.sin(2*np.pi*f(m)*2.76*x)*np.exp(-x*5)+.12*np.sin(2*np.pi*f(m)*5.4*x)*np.exp(-x*12))*np.exp(-x*dec)*np.minimum(1,x*700);add(t,y,g,p,bus=fx,send=.35)
 fx=np.zeros((2,N))
@@ -69,7 +69,9 @@ for k in range(14):
 pad(2.5,CH[0],2,.012,500);pad(4.5,CH[1],2,.014,700);pad(6.5,CH[2],2,.016,1000);pad(8.5,CH[3],1,.018,1700)
 riser(7.5,2.3,.16);[clap(9+k*.125,.1+.03*k) for k in range(5)]
 whoosh(7.6,1.6,.4);crash(10);house(10,4,0,1.05);whoosh(12.05);crash(12,.12);house(12,21,0,.95)
-whoosh(22.75);house(22.75-.25,0);crash(22.5,.14);house(22.5,8,1,.9)
+whoosh(22.55);crash(22.5,.2);house(22.5,12,1,1)
+OFF=6  # everything below was timed before the Saturday stop was added
+whoosh(22.55);crash(22.5,.14);house(22.5,8,0,.9)
 # "Ma'am" : tape stop, silence, second one alone
 x=tm(.5);add(26.5,np.sin(2*np.pi*np.cumsum(220*(1-x/.5)**1.5+20)/SR)*(1-x/.5),.16,bus=fx)
 bell(28.62,55,.12,5);clack(28.75,.25);riser(28.75,.75,.12)
@@ -86,7 +88,7 @@ ding(51.5,.34);rumble(52.1,2.9,.3,lambda u:np.minimum(1,u*2.2)*np.minimum(1,(1-u
 for k in range(5):kick(52.5+k*B,.5);hat(52.75+k*B,.09,True)
 pad(52.5,CH[2],2.5,.02,1200);piano(52.5,[m+12 for m in CH[2]],1.6,.08)
 # hush the bed for the joke
-g=np.ones(N);a=lambda t:int(t*SR);g[a(26.75):a(29.0)]=0;g[a(26.5):a(26.75)]=np.linspace(1,0,a(26.75)-a(26.5));g[a(29.0):a(29.05)]=np.linspace(0,1,a(29.05)-a(29.0))
+g=np.ones(N);a=lambda t:int(t*SR);g[a(32.75):a(35.0)]=0;g[a(32.5):a(32.75)]=np.linspace(1,0,a(32.75)-a(32.5));g[a(35.0):a(35.05)]=np.linspace(0,1,a(35.05)-a(35.0))
 ir=np.stack([r.standard_normal(int(1.3*SR))*np.exp(-tm(1.3)*4.6) for _ in(0,1)]);ir=np.stack([flt(z,'bandpass',[250,6500]) for z in ir]);ir/=np.sqrt((ir**2).sum(1,keepdims=True))
 rv=np.stack([fftconvolve(wet[c],ir[c])[:N] for c in(0,1)])
 music=((dry*duck+rv*.55*(.5+.5*duck)+drum*.8)*g+fx*.9)
@@ -97,7 +99,7 @@ def load(n):
 vo=np.zeros(N)
 def pa(y):
     z=np.tanh(flt(y,'bandpass',[380,3600],2)*5)*.2;d=int(.09*SR);z2=z.copy();z2[d:]+=.28*z[:-d];return z2*1.15
-V=[('L1a',1.5,[(0,1.75)]),('L2a',12.25,[(0,1.25)]),('L3a',23.0,[(0,.85)]),('L4a',29.75,[]),('L5b',37.5,[(0,.85)]),('L6a',45.5,[(4.6,6)])]
+V=[('L1a',1.5,[(0,1.75)]),('L7a',12.0,[(0,1.2)]),('L8a',22.75,[(0,1.2)]),('L3a',29.0,[(0,.85)]),('L4a',35.75,[]),('L5b',43.5,[(0,.85)]),('L6a',51.5,[(4.6,6)])]
 for n,o,p in V:
     y=load(n);z=y.copy()
     for s,e in p:
@@ -107,7 +109,7 @@ vo=flt(vo,'highpass',80);c=np.sqrt(np.maximum(1e-9,flt(vo**2,'lowpass',12,1)));g
 env=np.sqrt(np.maximum(0,flt(vo**2,'lowpass',3,1)));dk=1-.62*np.clip(env/.07,0,1)
 vv=np.stack([fftconvolve(vo,ir[c])[:N] for c in(0,1)])*.045
 music*=.30/np.sqrt((music**2).mean())*.42
-out=music*dk+vo+vv;fade=np.ones(N);fade[a(54.2):]=np.linspace(1,0,N-a(54.2));out*=fade
+out=music*dk+vo+vv;fade=np.ones(N);fade[a(60.2):]=np.linspace(1,0,N-a(60.2));out*=fade
 def lim(x):
     pk=np.abs(x).max(0);from_=np.maximum(1,pk/.86);w=int(.004*SR)
     from scipy.ndimage import maximum_filter1d,uniform_filter1d

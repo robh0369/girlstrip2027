@@ -39,94 +39,100 @@ const S=[
 [3.5,7.5,'#F4583F',[]],
 [7.5,9.8,'',[['c:who',F]],lt],[9.8,10,'#2C1230',[]],
 [10,12.25,'',[['c:arr',F]],lt],
-[12.25,13.5,'',[['c:loop',F]],lt],
-[13.5,15.6,'',[['roof',F,0,.12]],lo],
-[15.6,18.25,'',[['c:pond',F,0,.05]],lt],
-[18.25,22.5,'#2C1230',[['c:boat',H3[0]],['c:bean',H3[1],1.85],['deepdish',H3[2],2.75]]],
-[22.5,24.05,'',[['c:pass',F]],lt],
-[24.05,26.75,'',[['c:shop',F]],lo],
-[26.75,28,'#EC3C80',[['shopping',[70,330,940,1130],0,.03]]],
-[28,29.5,'#F4583F',[['c:cat',[0,420,1080,1080],0,.25]]],
-[29.5,31.35,'',[['traffic',F,0,.15]],md],
-[31.35,33.45,'',[['alley',F,0,.45]]],
-[33.45,34.5,'',[['c:clnk',F]],lt],
-[34.5,36,'',[['c:conf',F]],md],[36,36.75,'',[['flame',F,0,.12]],lt],[36.75,37.5,'',[['zbar',F,0,.12]],lt],
-[37.5,38.6,'',[['hero-m',F,0,.1]],lt],
-[38.6,40.8,'#2C1230',[['mimosas',T2[0]],['c:past',T2[1],.3]]],
-[40.8,43.2,'#FFB04A',[]],
-[43.2,45.5,'',[['c:trk',F]],lt],
-[45.5,46.6,'#EC3C80',[]],
-[46.6,47.6,'',[['night',F,0,.12]],lt],[47.6,48.75,'',[['c:one',F]],lt],
-[48.75,50.2,'#EC3C80',[['trio',[50,640,980,590],0,.04]]],
-[50.2,52.25,'',[['c:dcl',F]],lt],[52.25,99,'',[['c:dep',F]],md]];
+[12.25,13.4,'',[['c:loop',F]],lt],
+[13.4,17.25,'#C4303F',[['deepdish',[60,540,960,790],0,.12]]],
+[17.25,19.7,'',[['roof',F,0,.12]],lo],
+[19.7,22.5,'',[['c:pond',F,0,.05]],lt],
+[22.5,24.1,'',[['c:sat',F]],lt],
+[24.1,26.75,'',[['sbux',F,0,.1]],lo],
+[26.75,28.5,'#2C1230',[['c:boat',T2[0]],['c:bean',T2[1],.35]]],
+[28.5,30.05,'',[['c:pass',F]],lt],
+[30.05,32.75,'',[['c:shop',F]],lo],
+[32.75,34,'#EC3C80',[['shopping',[70,330,940,1130],0,.03]]],
+[34,35.5,'#F4583F',[['c:cat',[0,420,1080,1080],0,.25]]],
+[35.5,37.35,'',[['traffic',F,0,.15]],md],
+[37.35,39.45,'',[['alley',F,0,.45]]],
+[39.45,40.5,'',[['c:clnk',F]],lt],
+[40.5,42,'',[['c:conf',F]],md],[42,42.75,'',[['flame',F,0,.12]],lt],[42.75,43.5,'',[['zbar',F,0,.12]],lt],
+[43.5,44.6,'',[['hero-m',F,0,.1]],lt],
+[44.6,46.8,'#2C1230',[['mimosas',T2[0]],['c:past',T2[1],.3]]],
+[46.8,49.2,'#FFB04A',[]],
+[49.2,51.5,'',[['c:trk',F]],lt],
+[51.5,52.6,'#EC3C80',[]],
+[52.6,53.6,'',[['night',F,0,.12]],lt],[53.6,54.75,'',[['c:one',F]],lt],
+[54.75,56.2,'#EC3C80',[['trio',[50,640,980,590],0,.04]]],
+[56.2,58.25,'',[['c:dcl',F]],lt],[58.25,99,'',[['c:dep',F]],md]];
 const K={f:'#1B8A94',s:'#EC3C80',b:'#FFB04A',u:'#F4583F'};
 const T=[
 [.12,1.85,'pop','led','top:150px','<small>NOW ARRIVING</small>GIRLS TRIP'],
 [2.1,3.5,'slam','t c','top:640px;font-size:330px;--sh:#C4303F','Girls<br>trip'],[2.72,3.5,'slam','t c','top:1290px;font-size:330px;color:#FFD28A;--sh:#EC3C80','train'],
 [7.5,8.6,'up','t c','top:640px;font-size:300px;--sh:#C4303F','Let’s go,<br>ladies'],[8.66,9.8,'slam','t c','top:700px;font-size:230px;color:#FFD28A;--sh:#C4303F','I’m not<br>holding it'],
 [10,12.25,'slam','t c','top:560px;font-size:330px;--sh:#C4303F','Chicago'],[10.5,12.25,'pop','pill','left:215px;width:650px;text-align:center;top:930px','June 25–27, 2027'],
-[12.4,13.5,'pop','sg','top:640px;--k:#1B8A94;--fs:290px','<i></i><em>This is</em><b>Friday</b>'],
-[13.7,15.6,'up','t l','top:1190px;font-size:150px;--sh:#1B8A94','Doors open on'],[14.45,15.6,'up','t l','top:1350px;font-size:215px;color:#FFD28A;--sh:#C4303F','the rooftop'],
-[15.85,17.2,'up','t c','top:190px;font-size:180px;--sh:#1B8A94','Cooler by<br>the lake'],[17.25,18.25,'slam','t c','top:190px;font-size:250px;color:#FFD28A;--sh:#C4303F','Grab a<br>jacket'],
-[18.35,20.05,'up','t c','top:850px;font-size:230px;--sh:#1B8A94','Transfer<br>here for…'],
-[19.4,22.5,'pop','pill','left:56px;top:470px;font-size:72px','🚤 The boat'],[20.2,22.5,'pop','pill','left:56px;top:1112px;font-size:72px','🫘 The Bean'],[21.1,22.5,'pop','pill','left:56px;top:1540px;font-size:72px','🍕 The deep dish'],
-[22.95,24.05,'pop','sg','top:660px;--k:#EC3C80;--fs:225px','<i></i><em>Saturday</em><b>Armitage</b>'],
-[24.3,26.75,'up','t c b','top:1270px;font-size:66px','Please keep your'],[24.85,26.75,'up','t c','top:1350px;font-size:200px;--sh:#EC3C80','shopping bags'],[25.72,26.75,'slam','t c','top:1540px;font-size:180px;color:#FFD28A;--sh:#C4303F','out of the aisle'],
-[27.18,28,'fade','t c b','top:1500px;font-size:110px;color:#FFF1E6;text-shadow:none','Ma’am.'],
-[28,29.5,'slam','t c','top:1450px;font-size:330px;color:#FFD28A;--sh:#2C1230','MA’AM.'],
-[29.75,31.35,'pop','led','top:640px;font-size:240px','<small>NEXT STOP</small>A BAR'],
-[31.5,33.45,'up','t c','top:230px;font-size:200px;--sh:#C4303F','Down<br>the alley'],[32.43,33.45,'pop','pill','left:240px;width:600px;text-align:center;top:1490px;font-size:72px','over by there 👉'],
-[33.58,34.5,'up','t c','top:260px;font-size:230px;--sh:#EC3C80','A couple'],[34,34.5,'slam','t c','top:1190px;font-size:330px;color:#FFD28A;--sh:#C4303F','two,'],
-[34.35,34.5,'slam','t c','top:1190px;font-size:330px;color:#FFD28A;--sh:#C4303F',''],
-[37.65,38.6,'pop','sg','top:640px;--k:#F4583F;--fs:275px','<i></i><em>This is</em><b>Sunday</b>'],
-[38.7,40.8,'pop','pill','left:56px;top:790px;font-size:76px','Brunch'],[39.45,40.8,'pop','pill','left:56px;top:1500px;font-size:76px','Pastries for the road'],
-[40.82,43.2,'slam','t c','top:200px;font-size:215px;--sh:#C4303F','The Midwest<br>goodbye'],
-[41.2,43.2,'pop','bub','left:60px;top:760px;background:#2C1230;color:#FFF1E6;border-bottom-left-radius:14px;transform-origin:0 100%','“Welp.”'],[41.7,43.2,'pop','bub','right:60px;top:980px;background:#EC3C80;color:#fff;border-bottom-right-radius:14px','“We should get going.”'],[42.2,43.2,'pop','bub','left:60px;top:1200px;background:#2C1230;color:#FFF1E6;border-bottom-left-radius:14px','(sits back down)'],[42.7,43.2,'pop','bub','right:60px;top:1420px;background:#EC3C80;color:#fff;border-bottom-right-radius:14px','“OK, for real now.”'],
-[43.35,45.5,'pop','led','top:520px;--x:1','<small>SERVICE ALERT</small>EXPECT<br>DELAYS'],
-[45.62,46.6,'slam','t c','top:1290px;font-size:270px;--sh:#2C1230','Three girls'],
-[46.68,47.6,'slam','t c','top:330px;font-size:270px;color:#FFD28A;--sh:#C4303F','Two<br>nights'],[47.68,48.75,'slam','t c','top:330px;font-size:290px;--sh:#C4303F','One<br>train'],
-[48.88,50.2,'up','t c','top:300px;font-size:240px;--sh:#2C1230','See you'],[49.3,50.2,'slam','t c','top:1330px;font-size:330px;color:#FFD28A;--sh:#2C1230','in June'],
-[50.3,52.25,'pop','led','top:150px','DOORS<br>CLOSING'],
-[52.5,99,'slam','t c','top:400px;font-size:330px;--sh:#C4303F','Chicago'],[52.9,99,'pop','pill','left:215px;width:650px;text-align:center;top:770px','June 25–27, 2027'],
-[53.2,99,'up','t c b','top:1500px;font-size:62px;font-weight:600','Rebecca + Ashley + Rachel']];
+[12.35,13.4,'pop','sg','top:640px;--k:#1B8A94;--fs:290px','<i></i><em>This is</em><b>Friday</b>'],
+[13.45,17.25,'up','t c','top:170px;font-size:190px;--sh:#2C1230','Dinner’s<br>deep dish'],
+[14.85,17.25,'pop','led','top:1372px;font-size:104px','DO NOT CALL IT<br>A CASSEROLE'],
+[17.8,19.7,'up','t l','top:1190px;font-size:150px;--sh:#1B8A94','Doors open on'],[18.6,19.7,'up','t l','top:1350px;font-size:215px;color:#FFD28A;--sh:#C4303F','the rooftop'],
+[19.97,21.25,'up','t c','top:190px;font-size:180px;--sh:#1B8A94','Cooler by<br>the lake'],[21.27,22.5,'slam','t c','top:190px;font-size:250px;color:#FFD28A;--sh:#C4303F','Grab a<br>jacket'],
+[22.85,24.1,'pop','sg','top:640px;--k:#EC3C80;--fs:260px','<i></i><em>This is</em><b>Saturday</b>'],
+[24.2,26.75,'up','t c b','top:1130px;font-size:72px','Transfer here for the'],[25.2,26.75,'slam','t c','top:1230px;font-size:220px;color:#FFD28A;--sh:#1F6B69','five-story<br>Starbucks'],
+[26.88,28.5,'pop','pill','left:56px;top:790px;font-size:76px','🚤 The boat'],[27.6,28.5,'pop','pill','left:56px;top:1500px;font-size:76px','🫘 The Bean'],
+[28.95,30.05,'pop','sg','top:660px;--k:#EC3C80;--fs:225px','<i></i><em>Next stop</em><b>Armitage</b>'],
+[30.3,32.75,'up','t c b','top:1270px;font-size:66px','Please keep your'],[30.85,32.75,'up','t c','top:1350px;font-size:200px;--sh:#EC3C80','shopping bags'],[31.72,32.75,'slam','t c','top:1540px;font-size:180px;color:#FFD28A;--sh:#C4303F','out of the aisle'],
+[33.18,34,'fade','t c b','top:1500px;font-size:110px;color:#FFF1E6;text-shadow:none','Ma’am.'],
+[34,35.5,'slam','t c','top:1450px;font-size:330px;color:#FFD28A;--sh:#2C1230','MA’AM.'],
+[35.75,37.35,'pop','led','top:640px;font-size:240px','<small>NEXT STOP</small>A BAR'],
+[37.5,39.45,'up','t c','top:230px;font-size:200px;--sh:#C4303F','Down<br>the alley'],[38.43,39.45,'pop','pill','left:240px;width:600px;text-align:center;top:1490px;font-size:72px','over by there 👉'],
+[39.58,40.5,'up','t c','top:260px;font-size:230px;--sh:#EC3C80','A couple'],[40,40.5,'slam','t c','top:1190px;font-size:330px;color:#FFD28A;--sh:#C4303F','two,'],
+[40.35,40.5,'slam','t c','top:1190px;font-size:330px;color:#FFD28A;--sh:#C4303F',''],
+[43.65,44.6,'pop','sg','top:640px;--k:#F4583F;--fs:275px','<i></i><em>This is</em><b>Sunday</b>'],
+[44.7,46.8,'pop','pill','left:56px;top:790px;font-size:76px','Brunch'],[45.45,46.8,'pop','pill','left:56px;top:1500px;font-size:76px','Pastries for the road'],
+[46.82,49.2,'slam','t c','top:200px;font-size:215px;--sh:#C4303F','The Midwest<br>goodbye'],
+[47.2,49.2,'pop','bub','left:60px;top:760px;background:#2C1230;color:#FFF1E6;border-bottom-left-radius:14px;transform-origin:0 100%','“Welp.”'],[47.7,49.2,'pop','bub','right:60px;top:980px;background:#EC3C80;color:#fff;border-bottom-right-radius:14px','“We should get going.”'],[48.2,49.2,'pop','bub','left:60px;top:1200px;background:#2C1230;color:#FFF1E6;border-bottom-left-radius:14px','(sits back down)'],[48.7,49.2,'pop','bub','right:60px;top:1420px;background:#EC3C80;color:#fff;border-bottom-right-radius:14px','“OK, for real now.”'],
+[49.35,51.5,'pop','led','top:520px;--x:1','<small>SERVICE ALERT</small>EXPECT<br>DELAYS'],
+[51.62,52.6,'slam','t c','top:1290px;font-size:270px;--sh:#2C1230','Three girls'],
+[52.68,53.6,'slam','t c','top:330px;font-size:270px;color:#FFD28A;--sh:#C4303F','Two<br>nights'],[53.68,54.75,'slam','t c','top:330px;font-size:290px;--sh:#C4303F','One<br>train'],
+[54.88,56.2,'up','t c','top:300px;font-size:240px;--sh:#2C1230','See you'],[55.3,56.2,'slam','t c','top:1330px;font-size:330px;color:#FFD28A;--sh:#2C1230','in June'],
+[56.3,58.25,'pop','led','top:150px','DOORS<br>CLOSING'],
+[58.5,99,'slam','t c','top:400px;font-size:330px;--sh:#C4303F','Chicago'],[58.9,99,'pop','pill','left:215px;width:650px;text-align:center;top:770px','June 25–27, 2027'],
+[59.2,99,'up','t c b','top:1500px;font-size:62px;font-weight:600','Rebecca + Ashley + Rachel']];
 const $=i=>document.getElementById(i),mk=(p,c,s,h)=>{const e=document.createElement('div');e.className=c;e.style.cssText=s||'';e.innerHTML=h||'';p.append(e);return e};
 const E=T.map(([a,b,fx,c,st,h])=>({e:mk($('tx'),c,st,c[0]=='t'?'<span style="display:inline-block">'+h+'</span>':h),a,b,fx}));
 // bar stops, lit one by one
-const bars=mk($('tx'),'','position:absolute;left:90px;right:60px;top:560px;height:800px;opacity:0'),BN=['The J. Parker','Summer House','Three Dots','Z Bar'];
+const bars=mk($('tx'),'','position:absolute;left:90px;right:60px;top:560px;height:800px;opacity:0'),BN=['Cindy’s','Summer House','Three Dots','Z Bar'];
 bars.innerHTML='<div style="position:absolute;left:32px;top:40px;width:22px;height:0;background:#EC3C80;border-radius:11px"></div>'+BN.map((n,i)=>`<div style="position:absolute;left:0;top:${i*200}px;height:86px;white-space:nowrap"><i style="position:absolute;left:0;top:0;width:86px;height:86px;border-radius:50%;background:#FFF1E6;border:18px solid #EC3C80"></i><b style="position:absolute;left:130px;top:-6px;font:400 98px/1 var(--d);color:${i%2?'#FFD28A':'#FFF1E6'};text-shadow:0 5px 0 #2C1230,0 10px 0 #2C1230">${n}</b></div>`).join('');
 // line of girls
 const wd=mk($('wd'),'world','height:4500px','<div style="position:absolute;left:512px;top:-1600px;width:56px;height:7700px;background:#2C1230"></div>'+[['rebecca','Rebecca','#EC3C80'],['ashley','Ashley','#FFB04A'],['rachel','Rachel','#F4583F']].map(([k,n,c],i)=>`<div class="stop" style="top:${i*1500}px;--k:${c}"><div class="r"><img src="im/${k}.jpg"></div><b>${n}</b></div>`).join(''));
 const three=mk($('wd'),'','position:absolute;inset:0;opacity:0',[['rebecca',60,190],['ashley',540,190],['rachel',300,690]].map(([k,x,y],i)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:480px;height:480px;border-radius:50%;border:22px solid ${['#FFF1E6','#FFD28A','#FFF1E6'][i]};overflow:hidden"><img src="im/${k}.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join(''));
 // route strip
 const RX=[180,420,660,900],RN=['Friday','Saturday','Bars','Sunday'],RC=[K.f,K.s,K.b,K.u];$('rt').innerHTML='<div class="box"></div>'+[0,1,2].map(i=>`<div class="ln" style="left:${RX[i]}px;width:240px;background:linear-gradient(90deg,${RC[i]},${RC[i+1]})"></div>`).join('')+RX.map((x,i)=>`<div class="st" style="left:${x}px;border-color:${RC[i]}"></div><span style="left:${x}px">${RN[i]}</span>`).join('')+'<svg class="me" viewBox="0 0 100 100"><rect x="14" y="6" width="72" height="80" rx="18" fill="#FFF1E6" stroke="#2C1230" stroke-width="6"/><rect x="25" y="20" width="50" height="30" rx="6" fill="#0D3F4C"/><circle cx="32" cy="68" r="7" fill="#F4583F"/><circle cx="68" cy="68" r="7" fill="#F4583F"/></svg>';
-const me=$('rt').querySelector('.me'),RT=[[12.25,0],[22.3,0],[23,1],[29.3,1],[30,2],[37.3,2],[38,3],[45.5,3]];
+const me=$('rt').querySelector('.me'),RT=[[12.25,0],[22.3,0],[23,1],[35.3,1],[36,2],[43.3,2],[44,3],[51.5,3]];
 // passing train wipe
 $('car').innerHTML='<svg width="3300" height="1920" viewBox="0 0 3300 1920" style="position:absolute;left:0;top:0"><defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d949b"/><stop offset=".12" stop-color="#eef1f3"/><stop offset=".55" stop-color="#bcc3c9"/><stop offset=".8" stop-color="#d9dee2"/><stop offset="1" stop-color="#7d858c"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2b36"/><stop offset=".5" stop-color="#6d8796"/><stop offset="1" stop-color="#18232c"/></linearGradient></defs><rect x="0" y="-20" width="3300" height="1960" rx="90" fill="url(#m)"/><g fill="#9aa2a9">'+[...Array(16)].map((_,i)=>`<rect y="${1130+i*36}" width="3300" height="9"/>`).join('')+'</g><rect y="940" width="3300" height="70" fill="#EC3C80"/><rect y="1022" width="3300" height="34" fill="#FFB04A"/>'+[160,820,1480,2140,2800].map((x,i)=>i%2?`<rect x="${x-60}" y="180" width="460" height="1650" rx="24" fill="#c9d0d5" stroke="#70787f" stroke-width="10"/><path d="M${x+170} 180v1650" stroke="#555c63" stroke-width="12"/><rect x="${x-10}" y="300" width="140" height="560" rx="50" fill="url(#w)"/><rect x="${x+210}" y="300" width="140" height="560" rx="50" fill="url(#w)"/>`:`<rect x="${x-70}" y="300" width="480" height="480" rx="60" fill="url(#w)" stroke="#70787f" stroke-width="14"/>`).join('')+'</svg>';
-const car=$('car').firstChild,WP=[12.25,22.5,29.5,37.5,45.5];
+const car=$('car').firstChild,WP=[12.25,22.5,28.5,35.5,43.5,51.5];
 let q=9;const R=()=>(q=(q*16807)%2147483647)/2147483647,conf=[...Array(170)].map(()=>({x:R()*1080,v:R(),p:R()*6.3,s:16+R()*24,c:['#F4583F','#FFD28A','#FFF1E6','#1B8A94','#FFB04A'][R()*5|0]}));
 const nm=/*NM*/{};let cur=-1,P=[];
 const src=(s,u)=>s.startsWith('c:')?`fr/${s.slice(2)}/${String(Math.max(1,Math.min(nm[s.slice(2)],1+Math.floor(u*30+.01)))).padStart(3,'0')}.jpg`:`im/${s}.jpg`;
-async function seek(t){const i=S.findIndex(s=>t>=s[0]-1e-4&&t<s[1]-1e-4),s=S[i],u=t-s[0],D=Math.min(s[1],55)-s[0],bt=t>=10&&(t<26.5||t>=29.5)&&t<50?Math.max(0,1-((t*2+1e-4)%1)*3.2):0;
+async function seek(t){const i=S.findIndex(s=>t>=s[0]-1e-4&&t<s[1]-1e-4),s=S[i],u=t-s[0],D=Math.min(s[1],61)-s[0],bt=t>=10&&(t<32.5||t>=35.5)&&t<56?Math.max(0,1-((t*2+1e-4)%1)*3.2):0;
  if(i!=cur){cur=i;$('bg').style.background=s[2]||'#2C1230';$('pn').innerHTML='';P=s[3].map(([k,r,dl,z])=>{const d=mk($('pn'),'p',`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`),im=new Image();d.append(im);if(r[2]<1000&&k!='c:cat'){d.style.border='16px solid #FFF1E6';d.style.borderRadius='44px'}return{d,im,k,r,dl:dl||0,z:z==null?.06:z}});$('gr').style.background=s[4]||'none'}
  await Promise.all(P.map((p,j)=>{const v=u-p.dl;p.d.style.visibility=v>=-1e-4?'visible':'hidden';if(v<-1e-4)return;const full=p.r[2]==1080&&p.r[3]==1920;
-  p.d.style.transform=full?'none':p.r[3]<1000&&p.r[2]==1080&&p.k!='c:cat'?`translateX(${(1-eo(v/.28))*(j%2?-1080:1080)}px)`:p.k=='trio'?`rotate(3deg) scale(${.8+.2*bk(v/.35)})`:p.k=='shopping'?'rotate(-2deg)':`scale(${1+.0*v})`;
+  p.d.style.transform=full?'none':p.r[3]<1000&&p.r[2]==1080&&p.k!='c:cat'?`translateX(${(1-eo(v/.28))*(j%2?-1080:1080)}px)`:p.k=='trio'?`rotate(3deg) scale(${.8+.2*bk(v/.35)})`:p.k=='shopping'||p.k=='deepdish'?'rotate(-2deg)':`scale(${1+.0*v})`;
   p.im.style.transform=`scale(${1+(p.k=='c:cat'?p.z*eo(v/.14):p.z*v/Math.max(.6,D-p.dl))+.012*bt})`;
   const h=src(p.k,v);if(p.h!==h){p.h=h;p.im.src=h;return p.im.decode()}}));
  // girls line
  const w=t>=3.5&&t<7.5;wd.style.opacity=w?1:0;if(w){$('bg').style.background=['#F4583F','#EC3C80','#1B8A94'][0];const a=bk((t-4.47)/.42),b=bk((t-5.42)/.42),y=1500*((t<4.47?0:a)+(t<5.42?0:b)),z=io((t-6.55)/.55),sc=1-.62*z,cy=240-y*(1-z)+(330-240)*z*0+z*(-90);wd.style.transform=`translateY(${240*(1-z)-y*(1-z)+90*z}px) scale(${sc})`;const m=Math.min(2,(t-3.5<.97?0:cl((t-4.47)/.3))+(t<5.42?0:cl((t-5.42)/.3)));const C=[[244,88,63],[236,60,128],[27,138,148]],k0=Math.min(1,Math.floor(m)),fr=m-k0,c=C[k0].map((x,n)=>Math.round(x+(C[k0+1][n]-x)*fr));$('bg').style.background=`rgb(${c})`;[...wd.querySelectorAll('.r')].forEach((e,n)=>{e.firstChild.style.transform=`scale(${1+.07*cl((t-[3.5,4.5,5.45][n])/2)})`;e.style.transform=`scale(${.75+.25*bk((t-[3.5,4.5,5.45][n])/.35)})`});[...wd.querySelectorAll('b')].forEach((e,n)=>{const v=t-[3.56,4.53,5.5][n];e.style.opacity=v<0?0:1;e.style.transform=`scale(${1+.5*(1-eo(v/.2))}) rotate(-4deg)`})}
- const th=t>=45.5&&t<46.6;three.style.opacity=th?1:0;if(th)[...three.children].forEach((e,n)=>e.style.transform=`scale(${bk((t-45.62-n*.13)/.32)})`);
+ const th=t>=51.5&&t<52.6;three.style.opacity=th?1:0;if(th)[...three.children].forEach((e,n)=>e.style.transform=`scale(${bk((t-51.62-n*.13)/.32)})`);
  // steel doors open on the rooftop
- const dd=t>=13.5&&t<14.6;$('dd').style.visibility=dd?'visible':'hidden';if(dd){const x=io((t-13.68)/.62)*560;$('dd').children[0].style.transform=`translateX(${-x}px)`;$('dd').children[1].style.transform=`translateX(${x}px)`}
+ const dd=t>=17.25&&t<18.5;$('dd').style.visibility=dd?'visible':'hidden';if(dd){const x=io((t-17.55)/.62)*560;$('dd').children[0].style.transform=`translateX(${-x}px)`;$('dd').children[1].style.transform=`translateX(${x}px)`}
  E.forEach(({e,a,b,fx},n)=>{const v=t-a;if(v<-1e-4||t>=b-1e-4){e.style.opacity=0;return}
   if(fx=='slam'){e.style.opacity=cl(v/.05+.3);e.style.transform=`scale(${1+.55*(1-eo(v/.2))}) rotate(-4deg)`}else if(fx=='pop'){e.style.opacity=1;e.style.transform=`scale(${.4+.6*bk(v/.3)})`}else if(fx=='up'){e.style.opacity=cl(v/.12);e.style.transform=`translateY(${(1-eo(v/.3))*110}px)`}else{e.style.opacity=cl(v/.08);e.style.transform='none'}
   if(e.className=='led'&&T[n][5].includes('ALERT'))e.style.color=(v%1)<.72?'#FFA51F':'#5a3206'});
- if(t>=34.35&&t<34.5)E.forEach(({e,a},n)=>{if(T[n][5]=='two,'){e.firstChild.textContent='three'}});else E.forEach(({e},n)=>{if(T[n][5]=='two,')e.firstChild.textContent='two,'});
- const bo=t>=34.5&&t<37.5;bars.style.opacity=bo?1:0;if(bo){const k=(t-34.5)/.75;bars.firstChild.style.height=(200*Math.min(3,Math.max(0,Math.floor(k)-1+eo((k%1)*4)))*(k<1?0:1))+'px';[...bars.children].slice(1).forEach((e,n)=>{const v=t-34.5-n*.75;e.style.opacity=v<-1e-4?0:1;e.style.transform=`scale(${1+.4*(1-eo(v/.18))})`;e.style.transformOrigin='0 50%'})}
+ if(t>=40.35&&t<40.5)E.forEach(({e,a},n)=>{if(T[n][5]=='two,'){e.firstChild.textContent='three'}});else E.forEach(({e},n)=>{if(T[n][5]=='two,')e.firstChild.textContent='two,'});
+ const bo=t>=40.5&&t<43.5;bars.style.opacity=bo?1:0;if(bo){const k=(t-40.5)/.75;bars.firstChild.style.height=(200*Math.min(3,Math.max(0,Math.floor(k)-1+eo((k%1)*4)))*(k<1?0:1))+'px';[...bars.children].slice(1).forEach((e,n)=>{const v=t-40.5-n*.75;e.style.opacity=v<-1e-4?0:1;e.style.transform=`scale(${1+.4*(1-eo(v/.18))})`;e.style.transformOrigin='0 50%'})}
  // route strip
- const rs=t>=12.45&&t<45.4&&!(t>=26.5&&t<29.6);$('rt').style.display=rs?'block':'none';if(rs){let k=0;for(let n=0;n<RT.length-1;n++)if(t>=RT[n][0])k=RT[n][1]+(RT[n+1][1]-RT[n][1])*io((t-RT[n][0])/(RT[n+1][0]-RT[n][0]));me.style.left=(RX[0]+240*k)+'px';me.style.transform=`translateY(${-6*bt}px)`;$('rt').style.transform=`translateY(${(1-eo((t-12.45)/.35))*220}px)`}
+ const rs=t>=12.45&&t<51.4&&!(t>=32.5&&t<35.6);$('rt').style.display=rs?'block':'none';if(rs){let k=0;for(let n=0;n<RT.length-1;n++)if(t>=RT[n][0])k=RT[n][1]+(RT[n+1][1]-RT[n][1])*io((t-RT[n][0])/(RT[n+1][0]-RT[n][0]));me.style.left=(RX[0]+240*k)+'px';me.style.transform=`translateY(${-6*bt}px)`;$('rt').style.transform=`translateY(${(1-eo((t-12.45)/.35))*220}px)`}
  let cx=null;WP.forEach(c=>{const k=(t-c+.3)/.6;if(k>0&&k<1)cx=-3300+k*(3300+1080)});$('car').style.visibility=cx==null?'hidden':'visible';if(cx!=null)car.style.transform=`translateX(${cx}px)`;
- const g=$('cf').getContext('2d');g.clearRect(0,0,1080,1920);[[10,12.25],[52.3,55]].forEach(([a,b])=>{if(t<a||t>=b)return;conf.forEach(c=>{const w=t-a,y=-60-c.v*1500+w*(1100+c.v*500);if(y<-40||y>1960)return;g.save();g.translate(c.x+Math.sin(w*2+c.p)*50,y);g.rotate(w*3+c.p);g.scale(1,Math.cos(w*6+c.p));g.fillStyle=c.c;g.fillRect(-c.s/2,-c.s/3,c.s,c.s*.66);g.restore()})});
- $('fd').style.background=t>54.4?`rgba(44,18,48,${cl((t-54.4)/.55)})`:'none';return 1}
+ const g=$('cf').getContext('2d');g.clearRect(0,0,1080,1920);[[10,12.25],[58.3,61]].forEach(([a,b])=>{if(t<a||t>=b)return;conf.forEach(c=>{const w=t-a,y=-60-c.v*1500+w*(1100+c.v*500);if(y<-40||y>1960)return;g.save();g.translate(c.x+Math.sin(w*2+c.p)*50,y);g.rotate(w*3+c.p);g.scale(1,Math.cos(w*6+c.p));g.fillStyle=c.c;g.fillRect(-c.s/2,-c.s/3,c.s,c.s*.66);g.restore()})});
+ $('fd').style.background=t>60.4?`rgba(44,18,48,${cl((t-60.4)/.55)})`:'none';return 1}
 window.ready=(async()=>{for(const f of['400 100px Shrikhand','500 40px Outfit','600 40px Outfit','700 40px Outfit','900 40px Doto'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));let sh=[];
  document.querySelectorAll('.t').forEach(e=>{const w=e.firstChild.offsetWidth;if(w>950){e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*950/w+'px';sh.push(e.textContent)}});
  document.querySelectorAll('.sg b').forEach(e=>{const s=document.createElement('span');s.style.display='inline-block';s.textContent=e.textContent;e.textContent='';e.append(s);const m=820,w=s.offsetWidth;if(w>m){e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*m/w+'px';sh.push(e.textContent)}});

@@ -3,8 +3,10 @@ Voice: ElevenLabs "Tinakka - Conversational" (US, Chicago), Eleven v4, stability
 
 Open [ding-dong] "This is a girls trip train. Rebecca. Ashley. Rachel. Let's go, ladies, I'm not holding it."
   doors opening 18398818, portraits of the girls in the train windows 33149853
-Friday "This is Friday. Doors open on the rooftop side. It's cooler by the lake, so grab a jacket. Transfer here for the boat, the Bean and the deep dish."
-  loop train 32840916, tour boat 32564553, Bean 37410227, page photo deepdish.jpg
+Friday "This is Friday. Dinner's deep dish. Do not call it a casserole. Then doors open on the rooftop side. It's cooler by the lake, so grab a jacket."
+  loop train, page photo deepdish.jpg, rooftop photo, skyline over the pond
+Saturday "This is Saturday. Transfer here for the five-story Starbucks, the boat, and the Bean."
+  L tracks, Roastery exterior (Unsplash 1726229834833), tour boat, Bean
 Saturday "Armitage. Please keep your shopping bags out of the aisle. Ma'am. Ma'am."
   shopping bags 8345809, L tracks 27353565
 Bars "Next stop's a bar. Down the alley, over by there. Have a couple two, three."
